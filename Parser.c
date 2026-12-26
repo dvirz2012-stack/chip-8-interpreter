@@ -1,9 +1,19 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int main(int argc, char *argv[])
+char *parse(int argc, char *argv[])
 {
-    FILE* fptr;
+    FILE *fptr;
+    char *buf[3'584];
 
-    fptr = fopen("argv[1]", "r");
+    fptr = fopen(argv[1], "rb");
+
+    if (fptr == NULL) 
+    {
+        return NULL;
+    }
+
+    fread(buf, sizeof(int),3'584, fptr);
+
+    return buf;
 }
