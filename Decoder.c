@@ -61,3 +61,17 @@ void op_5xy0(uint16_t opcode, struct CpuState *cpu) {
         cpu->reg_pc += 2;
     }
 }
+
+void op_6xkk(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t kk = opcode & 0x00FF;
+
+    cpu->V[x] = kk; 
+}
+
+void op_8xy0(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+
+    cpu->V[x] = cpu->V[y];
+}
