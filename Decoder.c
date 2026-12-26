@@ -1,8 +1,21 @@
 #include "parser.h"
 
-void clear_screen(uint8_t *display[64 * 32]) {
-    int length = sizeof(display) / sizeof(display[0]);
-    for (int i = 0; i < length; i++) {
+struct CpuState {
+    uint16_t reg_i;
+    uint16_t reg_pc;
+    uint8_t reg_sp;
+    uint16_t stack[16];
+    uint8_t memory[4096];
+    uint8_t display[64 * 32];
+};
+
+void op_00E0(uint8_t display[64 * 32]) {
+    for (int i = 0; i < 2048; i++) {
         display[i] = 0;
     }
+}
+
+void op_00EE(struct CpuState *cpu) {
+    cpu->reg_pc = cpu->stack[cpu->reg_sp];
+    cpu->reg_sp--;
 }
