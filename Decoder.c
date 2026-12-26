@@ -12,9 +12,9 @@ struct CpuState {
 };
 
 
-void op_00E0(uint8_t display[64 * 32]) {
+void op_00E0(struct CpuState *cpu) {
     for (int i = 0; i < 2048; i++) {
-        display[i] = 0;
+        cpu->display[i] = 0;
     }
 }
 
