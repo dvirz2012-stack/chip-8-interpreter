@@ -52,3 +52,12 @@ void op_4xkk(uint16_t opcode, struct CpuState *cpu) {
         cpu->reg_pc += 2;
     }
 }
+
+void op_5xy0(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+
+    if (cpu->V[x] == cpu->V[y]) {
+        cpu->reg_pc += 2;
+    }
+}
