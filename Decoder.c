@@ -11,7 +11,6 @@ struct CpuState {
     uint8_t V[16];
 };
 
-
 void op_00E0(struct CpuState *cpu) {
     for (int i = 0; i < 2048; i++) {
         cpu->display[i] = 0;
@@ -171,4 +170,28 @@ void op_Cxkk(uint16_t opcode, struct CpuState *cpu) {
     uint8_t r = rand() % 256;
 
     cpu->V[x] = kk & r;
+}
+
+void op_Dxyn(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t n = opcode & 0x000F;
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+    uint8_t start_x = cpu->V[x] % 64;
+    uint8_t start_y = cpu->V[y] % 32;
+    
+    cpu->V[0xF] = 0;
+
+    for (int row = 0; row < n; row++) {
+        uint8_t sprite_byte = cpu->memory[cpu->reg_i + row];
+        for (int col = 0; col < 8; col++) {
+            uint8_t pixel = (sprite_byte & (0x80 >> col)) != 0;
+            if (pixel == 1) {
+                uint16_t idx = ((start_y + row) % 32) * 64 + ((start_x + col) % 64);
+                if (cpu->display[idx] == 1) {
+                    cpu->V[0xF] = 1;
+                } 
+                cpu->display[idx] ^= 1;
+            }
+        }
+    }
 }
