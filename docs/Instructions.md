@@ -5,3 +5,9 @@
  - `x` - A 4-bit value, the lower 4 bits of the high byte of the instruction
  - `y` - A 4-bit value, the upper 4 bits of the low byte of the instruction
  - `kk` or `byte` - An 8-bit value, the lowest 8 bits of the instruction
+
+## Standard Chip-8 Instructions
+
+ - `0nnn - SYS addr` - Jump to a machine code routine at `nnn`. This instruction is only used on the old computers which Chip-8 was originally implemented. It is ignored by modern interpreters.
+ - `00EE - RET` - Return from a subroutine.
+ - 

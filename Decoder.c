@@ -38,8 +38,17 @@ void op_2nnn(uint16_t opcode, struct CpuState *cpu) {
 void op_3xkk(uint16_t opcode, struct CpuState *cpu) {
     uint8_t x = (opcode & 0x0F00) >> 8;
     uint8_t kk = opcode & 0x00FF;
-    
+
     if (cpu->V[x] == kk) {
+        cpu->reg_pc += 2;
+    }
+}
+
+void op_4xkk(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t kk = opcode & 0x00FF;
+
+    if (cpu->V[x] != kk) {
         cpu->reg_pc += 2;
     }
 }

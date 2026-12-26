@@ -1,19 +1,18 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<stdint.h>
 
-char *parse(int argc, char *argv[])
+int load_rom(const char *path, uint8_t *memory)
 {
-    FILE *fptr;
-    char *buf[3'584];
-
-    fptr = fopen(argv[1], "rb");
+    FILE *fptr = fopen(path, "rb");
 
     if (fptr == NULL) 
     {
-        return NULL;
+        return -1;
     }
 
-    fread(buf, sizeof(int),3'584, fptr);
-
-    return buf;
+    size_t bytes_read = fread(memory + 0x200, sizeof(uint8_t),3584, fptr);
+    fclose(fptr);
+    
+    return (int)bytes_read;
 }
