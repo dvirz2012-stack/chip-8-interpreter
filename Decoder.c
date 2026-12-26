@@ -114,3 +114,12 @@ void op_8xy5(uint16_t opcode, struct CpuState *cpu) {
     cpu->V[x] = cpu->V[x] - cpu->V[y];
     cpu->V[0XF] = not_borrow;
 }
+
+void op_8xy6(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+    uint8_t lsb = cpu->V[x] & 1;
+
+    cpu->V[x] >>= 1;
+    cpu->V[0xF] = lsb;
+}
