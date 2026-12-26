@@ -9,6 +9,7 @@ struct CpuState {
     uint8_t memory[4096];
     uint8_t display[64 * 32];
     uint8_t V[16];
+    uint8_t keypad[16];
 };
 
 void op_00E0(struct CpuState *cpu) {
@@ -193,5 +194,14 @@ void op_Dxyn(uint16_t opcode, struct CpuState *cpu) {
                 cpu->display[idx] ^= 1;
             }
         }
+    }
+}
+
+void op_Ex9E(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t key = cpu->V[x];
+
+    if (cpu->keypad[key] != 0) {
+        cpu->reg_pc += 2;
     }
 }
