@@ -150,3 +150,9 @@ void op_9xy0(uint16_t opcode, struct CpuState *cpu) {
         cpu->reg_pc += 2;
     }
 }
+
+void op_Annn(uint16_t opcode, struct CpuState *cpu) {
+    uint16_t nnn = opcode & 0x0FFF;
+
+    cpu->reg_i = nnn;
+}
