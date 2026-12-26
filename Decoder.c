@@ -156,3 +156,9 @@ void op_Annn(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->reg_i = nnn;
 }
+
+void op_Bnnn(uint16_t opcode, struct CpuState *cpu) {
+        uint16_t nnn = opcode & 0x0FFF;
+
+        cpu->reg_pc = nnn + cpu->V[0];
+}
