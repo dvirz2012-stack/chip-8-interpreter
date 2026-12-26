@@ -89,3 +89,10 @@ void op_8xy2(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->V[x] = cpu->V[x] & cpu->V[y];
 }
+
+void op_8xy3(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+
+    cpu->V[x] = cpu->V[x] ^ cpu->V[y];
+}
