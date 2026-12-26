@@ -19,3 +19,9 @@ void op_00EE(struct CpuState *cpu) {
     cpu->reg_pc = cpu->stack[cpu->reg_sp];
     cpu->reg_sp--;
 }
+
+void op_1nnn(uint16_t opcode, struct CpuState *cpu) {
+    uint16_t nnn = opcode & 0x0FFF;
+
+    cpu->reg_pc = nnn;
+}
