@@ -123,3 +123,12 @@ void op_8xy6(uint16_t opcode, struct CpuState *cpu) {
     cpu->V[x] >>= 1;
     cpu->V[0xF] = lsb;
 }
+
+void op_8xy7(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+    uint8_t not_borrow = (cpu->V[y] > cpu->V[x]) ? 1 : 0;
+
+    cpu->V[x] = cpu->V[y] - cpu->V[x];
+    cpu->V[0xF] = not_borrow;
+}
