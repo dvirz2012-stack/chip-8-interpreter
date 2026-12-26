@@ -7,6 +7,7 @@ struct CpuState {
     uint16_t stack[16];
     uint8_t memory[4096];
     uint8_t display[64 * 32];
+    uint8_t V[16];
 };
 
 void op_00E0(uint8_t display[64 * 32]) {
@@ -32,4 +33,13 @@ void op_2nnn(uint16_t opcode, struct CpuState *cpu) {
     cpu->reg_sp++;
     cpu->stack[cpu->reg_sp] = cpu->reg_pc;
     cpu->reg_pc = nnn;
+}
+
+void op_3xkk(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t kk = opcode & 0x00FF;
+    
+    if (cpu->V[x] == kk) {
+        cpu->reg_pc += 2;
+    }
 }
