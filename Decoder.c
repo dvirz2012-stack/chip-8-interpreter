@@ -25,3 +25,11 @@ void op_1nnn(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->reg_pc = nnn;
 }
+
+void op_2nnn(uint16_t opcode, struct CpuState *cpu) {
+    uint16_t nnn = opcode & 0x0FFF;
+
+    cpu->reg_sp++;
+    cpu->stack[cpu->reg_sp] = cpu->reg_pc;
+    cpu->reg_pc = nnn;
+}
