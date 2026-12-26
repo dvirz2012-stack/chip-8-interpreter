@@ -1,4 +1,5 @@
 #include "parser.h"
+#include <stdlib.h>
 
 struct CpuState {
     uint16_t reg_i;
@@ -9,6 +10,7 @@ struct CpuState {
     uint8_t display[64 * 32];
     uint8_t V[16];
 };
+
 
 void op_00E0(uint8_t display[64 * 32]) {
     for (int i = 0; i < 2048; i++) {
@@ -158,7 +160,15 @@ void op_Annn(uint16_t opcode, struct CpuState *cpu) {
 }
 
 void op_Bnnn(uint16_t opcode, struct CpuState *cpu) {
-        uint16_t nnn = opcode & 0x0FFF;
+    uint16_t nnn = opcode & 0x0FFF;
 
-        cpu->reg_pc = nnn + cpu->V[0];
+    cpu->reg_pc = nnn + cpu->V[0];
+}
+
+void op_Cxkk(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t kk = opcode & 0x00FF;
+    uint8_t r = rand() % 256;
+
+    cpu->V[x] = kk & r;
 }
