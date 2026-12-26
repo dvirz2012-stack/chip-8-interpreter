@@ -141,3 +141,12 @@ void op_8xyE(uint16_t opcode, struct CpuState *cpu) {
     cpu->V[x] <<= 1;
     cpu->V[0xF] = msb;
 }
+
+void op_9xy0(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t y = (opcode & 0x00F0) >> 4;
+
+    if (cpu->V[x] != cpu->V[y]) {
+        cpu->reg_pc += 2;
+    }
+}
