@@ -94,5 +94,18 @@ void dispatch(uint16_t opcode, struct CpuState *cpu) {
         case 0xB000:
             op_Bnnn(opcode, cpu);
             break;
+        case 0xD000:
+            op_Dxyn(opcode, cpu);
+            break;
+        case 0xE000:
+            switch (opcode & 0x00FF) {
+                case 0x9E:
+                    op_Ex9E(opcode, cpu);
+                    break;
+                case 0xA1:
+                    op_ExA1(opcode, cpu);
+                    break;
+            }
+            break;
     }
 }
