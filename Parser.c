@@ -36,5 +36,20 @@ void dispatch(uint16_t opcode, struct CpuState *cpu) {
         case 0x2000:
             op_2nnn(opcode, cpu);
             break;
+        case 0x3000:
+            op_3xkk(opcode, cpu);
+            break;
+        case 0x4000:
+            op_4xkk(opcode, cpu);
+            break;
+        case 0x6000:
+            op_6xkk(opcode, cpu);
+            break;
+        case 0x7000:
+            op_7xkk(opcode, cpu);
+            break;
+        case 0xC000:
+            op_Cxkk(opcode, cpu);
+            break;
     }
 }
