@@ -245,3 +245,9 @@ void op_Fx0A(uint16_t opcode, struct CpuState *cpu) {
         cpu->reg_pc -= 2;
     }
 }
+
+void op_Fx15(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    cpu->reg_dt = cpu->V[x];
+}
