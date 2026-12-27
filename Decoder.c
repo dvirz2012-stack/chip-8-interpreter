@@ -1,5 +1,6 @@
 #include "parser.h"
 #include <stdlib.h>
+#define FONT_START_ADDRESS 0x050
 
 struct CpuState {
     uint16_t reg_i;
@@ -263,4 +264,10 @@ void op_Fx1E(uint16_t opcode, struct CpuState *cpu) {
     uint8_t x = (opcode & 0x0F00) >> 8;
 
     cpu->reg_i += cpu->V[x];
+}
+
+void op_Fx29(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    cpu->reg_i = FONT_START_ADDRESS + (cpu->V[x] & 0x0F) * 5;
 }
