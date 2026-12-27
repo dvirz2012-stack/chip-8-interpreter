@@ -5,6 +5,7 @@ struct CpuState {
     uint16_t reg_i;
     uint16_t reg_pc;
     uint8_t reg_sp;
+    uint8_t reg_dt;
     uint16_t stack[16];
     uint8_t memory[4096];
     uint8_t display[64 * 32];
@@ -220,4 +221,10 @@ void op_ExA1(uint16_t opcode, struct CpuState *cpu) {
     if (cpu->keypad[key] == 0) {
         cpu->reg_pc += 2;
     }
+}
+
+void op_Fx07(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    cpu->V[x] = cpu->reg_dt;
 }
