@@ -288,3 +288,11 @@ void op_Fx55(uint16_t opcode, struct CpuState *cpu) {
         cpu->memory[cpu->reg_i + i] = cpu->V[i];
     }
 }
+
+void op_Fx65(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    for (int i = 0; i <= x; i++) {
+        cpu->V[i] = cpu->memory[cpu->reg_i + i];
+    }
+}
