@@ -6,6 +6,7 @@ struct CpuState {
     uint16_t reg_pc;
     uint8_t reg_sp;
     uint8_t reg_dt;
+    uint8_t reg_st;
     uint16_t stack[16];
     uint8_t memory[4096];
     uint8_t display[64 * 32];
@@ -250,4 +251,10 @@ void op_Fx15(uint16_t opcode, struct CpuState *cpu) {
     uint8_t x = (opcode & 0x0F00) >> 8;
 
     cpu->reg_dt = cpu->V[x];
+}
+
+void op_Fx18(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    cpu->reg_st = cpu->V[x];
 }
