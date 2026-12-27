@@ -271,3 +271,12 @@ void op_Fx29(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->reg_i = FONT_START_ADDRESS + (cpu->V[x] & 0x0F) * 5;
 }
+
+void op_Fx33(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t val = cpu->V[x];
+
+    cpu->memory[cpu->reg_i] = val / 100;
+    cpu->memory[cpu->reg_i + 1] = (val / 10) % 10;
+    cpu->memory[cpu->reg_i + 2] = val % 10;
+}
