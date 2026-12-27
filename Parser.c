@@ -19,12 +19,22 @@ int load_rom(const char *path, uint8_t *memory)
 }
 
 void dispatch(uint16_t opcode, struct CpuState *cpu) {
-    switch (opcode) {
-        case 0x00E0:
-            op_00E0(cpu);
+    switch (opcode & 0xF000) {
+        case 0x0000:
+            switch (opcode) {
+                case 0x00E0:
+                    op_00E0(cpu);
+                    break;
+                case 0x00EE:
+                    op_00EE(cpu);
+                    break;
+            }
             break;
-        case 0x00EE:
-            op_00EE(cpu);
+        case 0x1000:
+            op_1nnn(opcode, cpu);
+            break;
+        case 0x2000:
+            op_2nnn(opcode, cpu);
             break;
     }
 }
