@@ -228,3 +228,20 @@ void op_Fx07(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->V[x] = cpu->reg_dt;
 }
+
+void op_Fx0A(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+    uint8_t key_pressed = 0;
+
+    for (int i = 0; i < 16; i++) {
+        if (cpu->keypad[i] != 0) {
+            cpu->V[x] = i;
+            key_pressed = 1;
+            break;
+        }
+    }
+
+    if (!key_pressed) {
+        cpu->reg_pc -= 2;
+    }
+}
