@@ -51,5 +51,39 @@ void dispatch(uint16_t opcode, struct CpuState *cpu) {
         case 0xC000:
             op_Cxkk(opcode, cpu);
             break;
+        case 0x5000:
+            op_5xy0(opcode, cpu);
+            break;
+        case 0x8000:
+            switch (opcode & 0x000F) {
+                case 0x0: 
+                    op_8xy0(opcode, cpu);
+                    break;
+                case 0x1:
+                    op_8xy1(opcode, cpu);
+                    break;
+                case 0x2:
+                    op_8xy2(opcode, cpu);
+                    break;
+                case 0x3:
+                    op_8xy3(opcode, cpu);
+                    break;
+                case 0x4:
+                    op_8xy4(opcode, cpu);
+                    break;
+                case 0x5:
+                    op_8xy5(opcode, cpu);
+                    break;
+                case 0x6:
+                    op_8xy6(opcode, cpu);
+                    break;
+                case 0x7:
+                    op_8xy7(opcode, cpu);
+                    break;
+                case 0xE:
+                    op_8xyE(opcode, cpu);
+                    break;        
+            }
+            break;
     }
 }
