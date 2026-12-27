@@ -107,5 +107,35 @@ void dispatch(uint16_t opcode, struct CpuState *cpu) {
                     break;
             }
             break;
+        case 0xF000:
+            switch (opcode & 0x00FF) {
+                case 0x07:
+                    op_Fx07(opcode, cpu);
+                    break;
+                case 0x0A:
+                    op_Fx0A(opcode, cpu);
+                    break;
+                case 0x15:
+                    op_Fx15(opcode, cpu);
+                    break;
+                case 0x18:
+                    op_Fx18(opcode, cpu);
+                    break;
+                case 0x1E:
+                    op_Fx1E(opcode, cpu);
+                    break;
+                case 0x29:
+                    op_Fx29(opcode, cpu);
+                    break;
+                case 0x33:
+                    op_Fx33(opcode, cpu);
+                    break;
+                case 0x55:
+                    op_Fx55(opcode, cpu);
+                    break;
+                case 0x65:
+                    op_Fx65(opcode, cpu);
+                    break;
+            }
     }
 }
