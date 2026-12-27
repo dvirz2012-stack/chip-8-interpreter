@@ -280,3 +280,11 @@ void op_Fx33(uint16_t opcode, struct CpuState *cpu) {
     cpu->memory[cpu->reg_i + 1] = (val / 10) % 10;
     cpu->memory[cpu->reg_i + 2] = val % 10;
 }
+
+void op_Fx55(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    for (int i = 0; i <= x; i++) {
+        cpu->memory[cpu->reg_i + i] = cpu->V[i];
+    }
+}
