@@ -258,3 +258,9 @@ void op_Fx18(uint16_t opcode, struct CpuState *cpu) {
 
     cpu->reg_st = cpu->V[x];
 }
+
+void op_Fx1E(uint16_t opcode, struct CpuState *cpu) {
+    uint8_t x = (opcode & 0x0F00) >> 8;
+
+    cpu->reg_i += cpu->V[x];
+}
