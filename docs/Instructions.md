@@ -15,4 +15,9 @@
  - `2nnn - CALL addr` - Call subroutine at nnn.
  - `3xkk - SE Vx, byte` - Skip next instruction if Vx = kk.
  - `4xkk - SNE Vx, byte` - Skip next instruction if Vx != kk.
- 
+ - `5xy0 - SE Vx, Vy` - Skip next instruction if Vx = Vy
+ - `6xkk - LD Vx, byte` - Set Vx = kk.
+ - `7xkk - ADD Vx, byte` - Set Vx = Vx + kk.
+ - `8xy0 - LD Vx, Vy` - Set Vx = Vy.
+ - `8xy1 - OR Vx, Vy` - Set Vx = Vx OR Vy.
+ - `8xy2 - AND Vx, Vy` - Set Vx = Vx AND Vy. 
