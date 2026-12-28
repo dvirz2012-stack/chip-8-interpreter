@@ -21,3 +21,9 @@
  - `8xy0 - LD Vx, Vy` - Set Vx = Vy.
  - `8xy1 - OR Vx, Vy` - Set Vx = Vx OR Vy.
  - `8xy2 - AND Vx, Vy` - Set Vx = Vx AND Vy. 
+ - `8xy3 - XOR Vx, Vy` - Set Vx = Vx XOR Vy.
+ - `8xy4 - ADD Vx, Vy` - Set Vx = Vx + Vy, set VF = carry.
+ - `8xy5 - SUB Vx, Vy` - Set Vx = Vx - Vy, set VF = NOT borrow.
+ - `8xy6 - SHR Vx {, Vy}` - Set Vx = Vx SHR 1.
+ - `8xy7 - SUBN Vx, Vy` - Set Vx = Vy - Vx, set VF = NOT borrow.
+ - `8xyE - SHL Vx {, Vy}` - Set Vx = Vx SHL 1.

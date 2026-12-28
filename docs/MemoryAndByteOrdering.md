@@ -28,5 +28,5 @@ We see little endian in x_86, x_86-64, RISC-V and default ARM.
 Big endian order (most significant byte at the lowest address):
  - `0x00` holds `12`.
  - `0x01` holds `34`.
- - `0x02` holds `56`
+ - `0x02` holds `56`.
  - `0x03` holds `78`.
