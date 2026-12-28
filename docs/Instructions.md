@@ -9,5 +9,10 @@
 ## Standard Chip-8 Instructions
 
  - `0nnn - SYS addr` - Jump to a machine code routine at `nnn`. This instruction is only used on the old computers which Chip-8 was originally implemented. It is ignored by modern interpreters.
+ - `00E0 - CLS` - Clear the display.
  - `00EE - RET` - Return from a subroutine.
- - 
+ - `1nnn - JP addr` - Jump to location nnn.
+ - `2nnn - CALL addr` - Call subroutine at nnn.
+ - `3xkk - SE Vx, byte` - Skip next instruction if Vx = kk.
+ - `4xkk - SNE Vx, byte` - Skip next instruction if Vx != kk.
+ 
